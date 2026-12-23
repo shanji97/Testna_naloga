@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/SolutionItems/">
-    <File Path="Directory.Build.Props" />
-    <File Path="Directory.Packages.Props" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="PoC.Core/PoC.Core.csproj" />
   <Project Path="PoC.Tests/PoC.Tests.csproj" />

@@ -17,7 +17,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var products = await client.GetFromJsonAsync<List<Product>>(
             "/api/products?name=test",
@@ -34,7 +34,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var response = await client.GetAsync(
             "/api/products?minPrice=-1",
@@ -49,7 +49,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var response = await client.GetAsync(
             "/api/products?maxPrice=-1",
@@ -64,7 +64,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var response = await client.GetAsync(
             "/api/products?minPrice=100&maxPrice=10",
@@ -79,7 +79,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var request = new UpdateProductRequest(
             Name: "Updated Test Product",
@@ -105,7 +105,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var request = new UpdateProductRequest(
             Name: "Missing Product",
@@ -125,7 +125,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var request = new UpdateProductRequest(
             Name: null,
@@ -145,7 +145,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var request = new UpdateProductRequest(
             Name: string.Empty,
@@ -165,7 +165,7 @@ public sealed class ProductEndpointsTests
         var cancellationToken = TestContext.Current.CancellationToken;
 
         await using var factory = CreateFactoryWithFakeRepository();
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
 
         var request = new UpdateProductRequest(
             Name: null,

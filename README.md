@@ -1,6 +1,6 @@
 # Product API Evaluation Task
 
-This repository contains a small .NET 9 Web API created for a technical interview task.
+This repository contains a small .NET 10 Web API created for a technical interview task.
 
 The API uses Minimal APIs, an in-memory product repository, Swagger UI, and xUnit v3 tests.
 
@@ -58,11 +58,15 @@ PoC
 
 ## Running the API
 
+Install a supported .NET 10 SDK from <https://dotnet.microsoft.com/download/dotnet/10.0>.
+The repository selects stable SDK 10.0.116 or a newer .NET 10 feature band.
+The NuGet dependency graph is committed in each project’s `packages.lock.json`.
+
 From the solution root:
 
 ```bash
-dotnet restore
-dotnet build
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore
 dotnet run --project PoC
 ```
 
@@ -179,7 +183,12 @@ The API uses Minimal APIs to keep the solution simple and focused for the evalua
 
 ## Tests
 
-The solution uses xUnit v3.
+The solution uses xUnit v3 with Microsoft.Testing.Platform, selected in `global.json`.
+Run the complete test suite with:
+
+```bash
+dotnet test --solution PoC.slnx -c Release
+```
 
 The tests cover:
 
@@ -192,6 +201,8 @@ The tests cover:
 - Missing product update
 - Endpoint behavior with a fake repository
 - Endpoint validation responses
+- The default in-memory repository through actual HTTP endpoint handlers, including filter/update/read-back
+- The Swagger JSON document and both public product routes
 
 ## Manual HTTP Tests
 
@@ -213,8 +224,24 @@ These can be used from Visual Studio or another HTTP client that supports `.http
 
 ## Technologies
 
-- .NET 9
+- .NET 10
 - ASP.NET Core Minimal APIs
 - Swashbuckle Swagger UI
 - xUnit v3
 - Central Package Management
+
+
+## .NET 10 migration notes
+
+- Shared `Directory.Build.props` targets `net10.0`; its filename and the central version file `Directory.Packages.props` use canonical casing so Linux and Windows resolve both consistently.
+- All projects use the shared target; the test project inherits it rather than duplicating it.
+- `global.json` selects stable .NET 10, and package versions remain centralized. Lockfiles preserve the resolved dependencies. Change versions centrally, run `dotnet restore --force-evaluate`, review the lockfile changes and repeat tests.
+- Swashbuckle stays in its existing 10.x major line, ASP.NET Core MVC Testing aligns with .NET 10, and xUnit v3 uses its current Microsoft Testing Platform runner.
+- This migration preserves the application API, routes, validation responses, repository and Swagger setup. No database or deployment is introduced.
+- In a resource-constrained build runner, if multiple MSBuild nodes fail to start, use `dotnet restore -m:1 -nr:false -p:BuildInParallel=false --locked-mode` and the equivalent flags on `dotnet build`.
+- To audit direct and transitive NuGet packages: `dotnet list package --vulnerable --include-transitive` after restore.
+
+- Existing price-range regression corrected: only Keyboard (74.45) and Book (40.00) satisfy the inclusive `[10, 100]` interval in the seeded dataset. Laptop (1200.00) and Coffee accessories (5.99) do not. The test now checks the exact matching IDs; filtering has not changed.
+- If a constrained runner specifically disallows the local named pipe required by `dotnet test`, the supported xUnit direct in-process runner can execute the built test assembly instead: `dotnet PoC.Tests/bin/Release/net10.0/PoC.Tests.dll`. Normal environments should use `dotnet test` first.
+
+- The develop branch already enables PublishAot; that setting remains unchanged, and the lockfile includes the SDK's ILCompiler and ILLink packages. Native AOT publishing is separate from the verified managed Release build and HTTP tests and has not been validated. Verify a native publish with the target platform's native toolchain before deployment.

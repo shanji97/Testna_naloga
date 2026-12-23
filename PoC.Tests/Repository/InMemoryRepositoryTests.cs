@@ -50,7 +50,7 @@ public sealed class InMemoryRepositoryTests
 
         var products = repository.GetFiltered(filter);
 
-        Assert.Equal(3, products.Count);
+        Assert.Equal(new[] { 2, 3 }, products.Select(product => product.Id));
 
         Assert.All(products, product =>
         {
